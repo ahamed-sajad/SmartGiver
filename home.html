@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGiver - Gift Recommendation</title>
+    <link rel="stylesheet" href="home.css">
+    <!-- AOS Animation CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+</head>
+<body>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+    <!-- AOS Animation JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,
+    once: false 
+  });
+</script>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="logo">
+            <a href="home.html">
+                <img src="logo.png" alt="SmartGiver Logo"> 
+            </a>
+        </div>
+        <ul class="menu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="gift.html">Gifts</a></li>
+            <li><a href="surprise.html">Surprise</a></li>
+            <li><a href="blog.html">Blogs</a></li>
+            <li><a href="about.html">About Us</a></li>
+        </ul>
+    </nav>
+
+   <!-- 1st Fold - Full Video Background -->
+<section class="first-fold" id="first-fold">
+    <video autoplay muted loop id="background-video">
+        <source src="home.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="cta-container">
+        <h1>Welcome to SmartGiver!</h1>
+        <p> Turn every celebration into something<br>special with gift ideas tailored to your<br>needs quickly and effortlessly</p>
+        <a href="gift.html" class="cta-btn">Get Started</a>
+    </div>
+</section>
+
+
+   <!-- 2nd Fold - Features Section -->
+<section class="second-fold" id="second-fold">
+    <div class="section-heading">
+        <div class="tag">WHAT MAKES SMARTGIVER UNIQUE?</div>
+        <h2>For everyone at any time – the best gift ideas are just a click away</h2>
+        <p>It can be hard to come up with original ideas to surprise your loved ones. That’s where we come in. SmartGiver helps you find the best gift ideas and it’s completely free to use.</p>
+        <div class="underline"></div>
+    </div>
+
+    <div class="features">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="feature-icon">📅</div>
+            <h3>A gift for every occasion</h3>
+            <div class="feature-underline"></div>
+            <p>Whether you're looking for a gift for a birthday, anniversary, or just because, we’ve got you covered. Our gift finder will help you find the perfect gift for any occasion.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="700">
+            <div class="feature-icon">➕</div>
+            <h3>Be as specific as you want</h3>
+            <div class="feature-underline"></div>
+            <p>The more details you provide, the better our suggestions will be. But if you’re in a hurry, we can work with just a few details.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="1000">
+            <div class="feature-icon">🧠</div>
+            <h3>Cutting-edge AI technology</h3>
+            <div class="feature-underline"></div>
+            <p>Our AI model continuously learns and improves. The more people use SmartGiver, the better the gift recommendations get.</p>
+        </div>
+    </div>
+</section>
+
+<section class="third-fold" id="third-fold">
+  <h2>Want to Surprise Someone?</h2>
+  <p class="fold-subtitle">
+    Make moments unforgettable with unique surprise experiences across Sri Lanka — just like these!
+  </p>
+
+  <div class="phone-showcase">
+    <div class="phone-frame" data-aos="fade-up" data-aos-delay="100">
+      <video src="Surprise/Surprise1.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div class="phone-frame" data-aos="fade-up" data-aos-delay="300">
+      <video src="Surprise/surprise2.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div class="phone-frame" data-aos="fade-up" data-aos-delay="500">
+      <video src="Surprise/surprise3.mp4" autoplay muted loop playsinline></video>
+    </div>
+  </div>
+
+  <a href="surprise.html" class="cta-btn">Explore Surprise Services</a>
+</section>
+
+
+    <!-- 4th Fold - Article Section -->
+<section class="fourth-fold" id="fourth-fold">
+  <h2>Browse Our Latest Articles</h2>
+  <p class="fold-subtitle">Stay inspired with our latest gift ideas, celebrations, and surprise stories!</p>
+
+  <div class="article-grid">
+    <div class="article-card">
+      <img src="blog/blog1.jpg" alt="Article 1">
+      <h3>Top 10 Birthday Gift Ideas in Sri Lanka</h3>
+      <p>Find out the most popular gifts trending right now for birthdays across Sri Lanka.</p>
+    </div>
+
+    <div class="article-card">
+      <img src="blog/blog2.jpg" alt="Article 2">
+      <h3>Surprise Planning: A Complete Guide</h3>
+      <p>Tips and tricks to make your next surprise unforgettable and meaningful.</p>
+    </div>
+
+    <div class="article-card">
+      <img src="blog/blog3.jpg" alt="Article 3">
+      <h3>Gift Ideas for Every Budget</h3>
+      <p>Explore curated gifting ideas from affordable to luxurious for any occasion.</p>
+    </div>
+  </div>
+
+  <a href="blog.html" class="cta-btn">View All Articles</a>
+</section>
+
+
+   <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img src="footerlogo.png" alt="SmartGiver Logo" class="footer-logo">
+  
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="gift.html">Gifts</a></li>
+        <li><a href="surprise.html">Surprise</a></li>
+        <li><a href="blog.html">Blogs</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Email: support@smartgiver.com</p>
+      <p>Phone: +94 76 801 1651</p>
+      <p>Colombo, Sri Lanka</p>
+    </div>
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#"><img src="icons/1.png" alt="Facebook"></a>
+        <a href="#"><img src="icons/2.png" alt="Instagram"></a>
+        <a href="#"><img src="icons/3.png" alt="TikTok"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+  <p>&copy; 2025 SmartGiver. All rights reserved. | Made with <span style="color: red;">❤️</span> from Sri Lanka</p>
+</div>
+
+</footer>
+
+
+    <script src="home.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gift Suggestion</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      color: #007bff;
+    }
+    a {
+      margin-top: 20px;
+      display: inline-block;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎁 Your Gift Suggestion</h1>
+    <h2 id="gift">Loading...</h2>
+    <a href="form.html">🔙 Try Again</a>
+  </div>
+
+  <script>
+  const params = new URLSearchParams(window.location.search);
+  const gift = params.get("gift");
+
+  document.getElementById("gift").innerText = gift
+    ? gift.replace(/_/g, " ").toUpperCase()
+    : "❌ No gift found.";
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartGiver – Shop</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css" />
+
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#101828;
+      --muted:#667085;
+      --chip:#eef2ff;
+      --shadow: 0 14px 30px rgba(27, 43, 71, 0.08);
+      --ali:#ff6a00;
+      --ebay:#0064d2;
+      --brand:#6d5efc;
+      --brand2:#5fb4ff;
+      --brand3:#7c3aed;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg, #f7f9ff 0%, #f5f7fb 100%);
+      margin:0;
+    }
+
+    #navbar{
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,.75);
+      border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+    #navbar .menu li a{ font-weight: 600; }
+
+    /* ---------- HERO ---------- */
+    .hero-wrap { max-width: 1120px; margin: 24px auto 0; padding: 0 14px; }
+    .hero-card{
+      position:relative; background: radial-gradient(120% 160% at 10% 10%, #f5f7ff 0%, #ffffff 60%, #f2f6ff 100%);
+      border:1px solid rgba(120,140,180,.18); border-radius: 22px; box-shadow: var(--shadow);
+      padding: 26px 24px; overflow:hidden; isolation:isolate;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    }
+    .hero-card::after{
+      content:""; position:absolute; right:-60px; top:-50px; width:260px; height:260px;
+      background: radial-gradient(60% 60% at 50% 50%, rgba(147,197,253,.35), rgba(199,210,254,.18), transparent);
+      filter: blur(6px); z-index:0;
+    }
+    .hero-title{
+      position:relative; z-index:1; font-size: clamp(1.2rem, 1.6vw + 1rem, 1.9rem);
+      font-weight: 800; line-height:1.35; margin:0; max-width: 900px;
+    }
+    .hero-title .brand{
+      display:inline-block; background: linear-gradient(90deg, var(--brand), var(--brand2), var(--brand3), var(--brand));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      background-size: 200% 100%; animation: sheen 9s linear infinite; text-decoration:none;
+    }
+    @keyframes sheen {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100%{ background-position: 0% 50%; }
+    }
+
+    .sparkles { position:absolute; inset:0; z-index:0; pointer-events:none;
+      mask-image: radial-gradient(100% 100% at 50% 40%, #000 60%, transparent 100%);
+    }
+    .sparkles i{ position:absolute; width:6px; height:6px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.3));
+      animation: float 9s ease-in-out infinite; opacity:.65;
+    }
+    .sparkles i:nth-child(1){ left:6%;  top:22%; animation-duration: 8s;}
+    .sparkles i:nth-child(2){ left:18%; top:70%; animation-duration: 10s;}
+    .sparkles i:nth-child(3){ left:64%; top:28%; animation-duration: 11s;}
+    .sparkles i:nth-child(4){ left:84%; top:58%; animation-duration: 9.5s;}
+    .sparkles i:nth-child(5){ left:48%; top:8%;  animation-duration: 12s;}
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); opacity:.65;}
+      50%     { transform: translateY(-9px) scale(1.1); opacity:.9;}
+    }
+
+    /* ---------- CHIP ROW ---------- */
+    .chips{
+      margin-top: 12px; position:relative; z-index:1;
+      display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; padding: .42rem .7rem;
+      border-radius: 999px; background:#ffffff; border:1px solid rgba(120,140,180,.20);
+      color:#334155; font-weight:600; font-size:.88rem; box-shadow: 0 6px 14px rgba(16,24,40,.05);
+    }
+    .chip i{ font-style:normal; opacity:.8; }
+
+    /* ---------- Loading ---------- */
+    .loading{ max-width: 1120px; margin: 12px auto 0; padding: 0 14px; display:flex; align-items:center; gap:10px; color: var(--muted); font-weight: 600; }
+    .spinner{ width:16px; height:16px; border-radius:50%; border:2px solid #c7d2fe; border-top-color:#6366f1; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg)} }
+
+    /* ---------- Cards ---------- */
+    .grid{ max-width: 1120px; margin: 16px auto 44px; display:grid; gap: 22px; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); padding: 0 14px; }
+    .card{ background:var(--card); border:1px solid #eef2f7; border-radius: 16px; box-shadow: var(--shadow); padding: 18px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 38px rgba(27, 43, 71, 0.14); border-color:#dde7ff; }
+    .badge{ display:inline-flex; align-items:center; gap:6px; padding: .26rem .6rem; border-radius: 999px; background:#eef2ff; color:#334155; font-weight:700; font-size:.84rem; margin-bottom:10px; }
+    .badge svg{ width:16px;height:16px; }
+    .card h3{ margin: 6px 0 6px; font-size: 1.06rem; line-height: 1.35; }
+    .muted{ color:var(--muted); }
+    .btns{ margin-top: 12px; display:flex; gap:10px; flex-wrap:wrap; }
+    .btn{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:.92rem; padding:.55rem .85rem; border-radius: 10px; color:#fff; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+    .btn:hover{ transform: translateY(-3px); filter: saturate(1.1); }
+    .btn:active{ transform: translateY(-1px); }
+    .btn-ali{ background:var(--ali); }
+    .btn-ebay{ background:var(--ebay); }
+    .brand-ico{ width:18px;height:18px;display:inline-block;flex:none;filter: brightness(0) invert(1); }
+
+    .error{ max-width: 1120px; margin: 18px auto; padding: 14px; background: #fff1f2; color:#b91c1c; border:1px solid #fecdd3; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="logo"><a href="home.html"><img src="logo.png" alt="SmartGiver Logo"></a></div>
+    <ul class="menu">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="gift.html">Gifts</a></li>
+      <li><a href="surprise.html">Surprise</a></li>
+      <li><a href="blog.html">Blogs</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-wrap">
+    <div class="hero-card">
+      <div class="sparkles"><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 class="hero-title">
+        <a class="brand" href="home.html">SmartGiver predicts</a>
+        <span id="heroLine">your loved one will love great gifts.</span>
+      </h2>
+      <!-- Chips -->
+      <div id="chipRow" class="chips"></div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div id="loading" class="loading">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Loading suggestions…</span>
+  </div>
+
+  <!-- Cards -->
+  <section id="cards" class="grid" hidden></section>
+  <div id="error" class="error" hidden></div>
+
+  <script>
+    const rawInput  = sessionStorage.getItem("smartgiver_input");
+    const category  = sessionStorage.getItem("smartgiver_category") || "";
+    const input     = rawInput ? JSON.parse(rawInput) : {};
+
+    const Pretty = s => (s||"").replace(/_/g," ").replace(/\b\w/g, m => m.toUpperCase());
+
+    const toneByCat = {
+      "tech & gadgets": "tech-related gifts",
+      "personalized gifts": "personalized surprises",
+      "fashion & beauty": "style & beauty picks",
+      "home & lifestyle": "home & lifestyle ideas",
+      "toys & games": "fun & playful picks",
+      "books & stationery": "books & stationery favorites",
+      "food & beverages": "delicious treats & hampers",
+      "luxury gifts": "luxury picks"
+    };
+    const budgetTone = {
+      low: "budget-friendly range",
+      mid: "mid range",
+      high: "premium range",
+      luxury: "luxury tier"
+    };
+
+    const who       = Pretty(input.Recipient || "someone");
+    const catNice   = toneByCat[(category||"").toLowerCase()] || `${Pretty(category||"great")} gifts`;
+    const budgetNice= budgetTone[(input.Budget||"").toLowerCase()] || "your price range";
+
+    document.getElementById("heroLine").innerText =
+      `your ${who} will love ${catNice} in the ${budgetNice}.`;
+
+    // ---------- Build chips (Budget + Style removed) ----------
+    const chipRow = document.getElementById("chipRow");
+    const chips = [];
+
+    function addChip(label, value, emoji) {
+      if (!value) return;
+      chips.push(`<span class="chip"><i>${emoji}</i>${label}: <strong>${Pretty(value)}</strong></span>`);
+    }
+
+    addChip("Recipient", input.Recipient, "👤");
+    addChip("Occasion",  input.Occasion,  "🎉");
+    addChip("Age",       input.AgeGroup,  "🧑");
+    // removed Budget chip
+    addChip("Interests", input.Interests, "🎯");
+    // removed Style chip
+    addChip("Category",  category,        "🏷️");
+
+    chipRow.innerHTML = chips.join("");
+
+    // fallback link builders
+    function aliFromQuery(q){ return q ? `https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}` : "#"; }
+    function ebayFromQuery(q){ return q ? `https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(q)}` : "#"; }
+
+    const loadingEl = document.getElementById("loading");
+    const cardsEl   = document.getElementById("cards");
+    const errorEl   = document.getElementById("error");
+
+    fetch("http://127.0.0.1:5000/shop-suggest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...input, PredictedCategory: category })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (!data.suggestions) throw new Error(data.error || "Unknown error");
+      loadingEl.style.display = "none";
+      cardsEl.hidden = false;
+
+      cardsEl.innerHTML = data.suggestions.map(s => {
+        const ali  = s.links?.aliexpress || aliFromQuery(s.search_query || s.title);
+        const ebay = s.links?.ebay       || ebayFromQuery(s.search_query || s.title);
+        return `
+          <article class="card">
+            <div class="badge">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l7 4v7c0 3.866-3.134 7-7 7s-7-3.134-7-7V7l7-4z" stroke="#4f46e5" stroke-width="1.6"/>
+              </svg>
+              ${Pretty(data.category || "")}
+            </div>
+            <h3>${s.title}</h3>
+            <p class="muted">${s.reason || ""}</p>
+            <div class="btns">
+              <a class="btn btn-ali" href="${ali}" target="_blank" rel="noopener">
+                <img class="brand-ico" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/AliExpress_logo_2023.svg" alt=""> AliExpress
+              </a>
+              <a class="btn btn-ebay" href="${ebay}" target="_blank" rel="noopener">
+                <img class="brand-ico" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg" alt=""> eBay
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    })
+    .catch(err => {
+      loadingEl.style.display = "none";
+      errorEl.hidden = false;
+      errorEl.textContent = "Error: " + err.message;
+    });
+  </script>
+</body>
+</html>

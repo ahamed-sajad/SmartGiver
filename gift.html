@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartGiver – Gift Selector</title>
+
+  <!-- Reuse site styles (navbar, footer, etc.) -->
+  <link rel="stylesheet" href="home.css" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f6f8fa;
+      margin: 0;
+      padding: 0; /* navbar sits at the top */
+    }
+    .page-wrap { padding: 2rem 1rem; }
+    .container {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; color: #333; margin-top: 0; }
+    label { font-weight: bold; margin-top: 1rem; display: block; }
+    input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.3rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 0.7rem 1.5rem;
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button[disabled] { opacity: .7; cursor: not-allowed; }
+    button:hover { background-color: #0056b3; }
+
+    /* navbar active link */
+    .menu a.active {
+      font-weight: 700;
+      border-bottom: 2px solid currentColor;
+    }
+
+    /* result / status text */
+    #result {
+      text-align: center;
+      color: #0a7a2f;
+      margin-top: 1rem;
+      min-height: 1.2em;
+    }
+    #error {
+      text-align: center;
+      color: #cc0000;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="logo">
+      <a href="home.html">
+        <img src="logo.png" alt="SmartGiver Logo">
+      </a>
+    </div>
+    <ul class="menu">
+      <li><a href="home.html">Home</a></li>
+      <li><a class="active" href="gift.html">Gifts</a></li>
+      <li><a href="surprise.html">Surprise</a></li>
+      <li><a href="blog.html">Blogs</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+      <h2>🎁 SmartGiver Gift Selector</h2>
+
+      <form id="giftForm">
+        <label for="occasion">🎉 Occasion</label>
+        <select id="occasion" name="Occasion" required>
+          <option value="">-- Select Occasion --</option>
+          <option>anniversary</option>
+          <option>baby_shower</option>
+          <option>birthday</option>
+          <option>christmas</option>
+          <option>father's_day</option>
+          <option>graduation</option>
+          <option>mother's_day</option>
+          <option>valentine's_day</option>
+          <option>wedding</option>
+        </select>
+
+        <label for="recipient">👤 Recipient</label>
+        <select id="recipient" name="Recipient" required>
+          <option value="">-- Select Recipient --</option>
+          <option>boyfriend</option>
+          <option>brother</option>
+          <option>daughter</option>
+          <option>father</option>
+          <option>friend</option>
+          <option>girlfriend</option>
+          <option>mother</option>
+          <option>sister</option>
+          <option>son</option>
+          <option>wife</option>
+        </select>
+
+        <label for="age">👶 Age Group</label>
+        <select id="age" name="AgeGroup" required>
+          <option value="">-- Select Age Group --</option>
+          <option>5_12</option>
+          <option>13_19</option>
+          <option>20_39</option>
+          <option>30_39</option>
+          <option>40_59</option>
+          <option>60_plus</option>
+        </select>
+
+        <label for="interests">🎯 Interests</label>
+        <input list="interest-options" id="interests" name="Interests" placeholder="Start typing..." required />
+        <datalist id="interest-options">
+          <option value="anime">
+          <option value="aquascaping">
+          <option value="baking">
+          <option value="beer_brewing">
+          <option value="blogging">
+          <option value="board_games">
+          <option value="calligraphy">
+          <option value="camping">
+          <option value="cats">
+          <option value="chess">
+          <option value="coffee_brewing">
+          <option value="comics">
+          <option value="cooking">
+          <option value="cooking_grilling">
+          <option value="crafting">
+          <option value="diy_projects">
+          <option value="dogs">
+          <option value="drawing">
+          <option value="fashion">
+          <option value="gaming">
+          <option value="gardening">
+          <option value="geography">
+          <option value="hiking">
+          <option value="history">
+          <option value="home_decor">
+          <option value="interior_design">
+          <option value="interior_plants">
+          <option value="journaling">
+          <option value="languages">
+          <option value="lego_building">
+          <option value="magic_tricks">
+          <option value="makeup">
+          <option value="mythology">
+          <option value="origami">
+          <option value="painting">
+          <option value="perfume_collecting">
+          <option value="pets">
+          <option value="podcasting">
+          <option value="puzzle_solving">
+          <option value="rc_cars">
+          <option value="reading">
+          <option value="science">
+          <option value="shopping">
+          <option value="skating">
+          <option value="sneaker_collecting">
+          <option value="tattoo_design">
+          <option value="tea_tasting">
+          <option value="tech_gadgets">
+          <option value="tech_reviews">
+          <option value="toys">
+          <option value="video_games">
+          <option value="vlogging">
+          <option value="wine_tasting">
+          <option value="woodworking">
+          <option value="writing">
+        </datalist>
+
+        <label for="style">✨ Gift Style</label>
+        <select id="style" name="GiftStyle" required>
+          <option value="">-- Select Gift Style --</option>
+          <option>experience_based</option>
+          <option>luxury</option>
+          <option>personalized</option>
+          <option>practical</option>
+          <option>sentimental</option>
+          <option>surprise_based</option>
+          <option>traditional</option>
+        </select>
+
+        <label for="budget">💰 Budget</label>
+        <select id="budget" name="Budget" required>
+          <option value="">-- Select Budget --</option>
+          <option value="low">Low ($10 – $50)</option>
+          <option value="mid">Mid ($50 – $150)</option>
+          <option value="high">High ($150 – $500)</option>
+          <option value="luxury">Luxury ($500+)</option>
+        </select>
+
+        <button id="submitBtn" type="submit">🔍 Get Gift Suggestion</button>
+      </form>
+
+      <div id="error"></div>
+      <h3 id="result"></h3>
+    </div>
+  </div>
+
+  <!-- Your JS -->
+  <script src="gift.js"></script>
+</body>
+</html>
+
+<script>
+document.getElementById("giftForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const userInput = {
+    Occasion:  document.getElementById("occasion").value.trim().toLowerCase(),
+    Recipient: document.getElementById("recipient").value.trim().toLowerCase(),
+    AgeGroup:  document.getElementById("age").value.trim().toLowerCase(),
+    Interests: document.getElementById("interests").value.trim().toLowerCase(),
+    GiftStyle: document.getElementById("style").value.trim().toLowerCase(),
+    Budget:    document.getElementById("budget").value.trim().toLowerCase()
+  };
+
+  fetch("http://127.0.0.1:5000/predict", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(userInput)
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.predicted_category) {
+      sessionStorage.setItem("smartgiver_input", JSON.stringify(userInput));
+      sessionStorage.setItem("smartgiver_category", data.predicted_category);
+      window.location.href = "shop.html";
+    } else {
+      alert("❌ Error: " + (data.error || "Unknown error"));
+    }
+  })
+  .catch(error => alert("❌ Fetch failed: " + error.message));
+});
+</script>

@@ -1,0 +1,13 @@
+flask==3.0.3
+flask-cors==4.0.1
+python-dotenv==1.0.1
+requests==2.32.3
+
+# ML runtime – pin sklearn to match your pickled model version to avoid warnings
+scikit-learn==1.6.1
+joblib==1.4.2
+numpy>=1.23.0
+scipy>=1.10.0
+
+# Gemini
+google-generativeai>=0.7.2
